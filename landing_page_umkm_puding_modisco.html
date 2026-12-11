@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Puding Modisco - Camilan Lembut, Lezat & Bernutrisi</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Plus Jakarta Sans & Quicksand -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Quicksand:wght@600;700&display=swap" rel="stylesheet">
+    
+    <!-- Konfigurasi Tema Pastel di Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        display: ['"Quicksand"', 'sans-serif'],
+                    },
+                    colors: {
+                        pastel: {
+                            cream: '#FFFDF9',
+                            sand: '#F7F2E9',
+                            pink: '#FDE8EC',
+                            pinkDark: '#E88D9E',
+                            mint: '#E6F5EE',
+                            mintDark: '#6DB394',
+                            choco: '#F3EAE3',
+                            chocoDark: '#8C6249',
+                            vanilla: '#FEF8E6',
+                            vanillaDark: '#D9A74A',
+                            text: '#3D3532',
+                            muted: '#786D68'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS Minimal untuk Animasi Halus & Estetika -->
+    <style>
+        /* Animasi melayang lembut untuk ilustrasi puding */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+        }
+        .animate-float {
+            animation: floatSlow 4s ease-in-out infinite;
+        }
+
+        /* Gaya kotak placeholder yang rapi dan jelas */
+        .placeholder-box {
+            border: 1.5px dashed #B8ADA8;
+            background-color: rgba(255, 255, 255, 0.7);
+            border-radius: 0.75rem;
+            transition: all 0.2s ease;
+        }
+        .placeholder-box:hover {
+            border-color: #E88D9E;
+            background-color: #FFFFFF;
+        }
+
+        /* Menghilangkan panah default pada input number */
+        input[type=number]::-webkit-inner-spin-button, 
+        input[type=number]::-webkit-outer-spin-button { 
+            -webkit-appearance: none; 
+            margin: 0; 
+        }
+        input[type=number] {
+            -moz-appearance: textfield;
+        }
+    </style>
+</head>
+<body class="bg-pastel-cream text-pastel-text antialiased selection:bg-pastel-pink selection:text-pastel-text">
+
+    <!-- ==========================================
+         1. HEADER & NAVIGASI RESPONSIF
+    =========================================== -->
+    <header class="sticky top-0 z-40 bg-pastel-cream/90 backdrop-blur-md border-b border-pastel-sand">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo Brand -->
+                <a href="#" class="flex items-center gap-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-pastel-pink flex items-center justify-center shadow-sm group-hover:scale-105 transition-transform">
+                        <!-- Mini Ikon SVG Puding -->
+                        <svg class="w-7 h-7" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <ellipse cx="20" cy="31" rx="15" ry="4" fill="#E88D9E" fill-opacity="0.35"/>
+                            <path d="M9 28C9 21 11 13 20 13C29 13 31 21 31 28H9Z" fill="#FEF8E6"/>
+                            <path d="M11 18C13 14 16 13 20 13C24 13 27 14 29 18C27 19.5 25 18 23 19.5C21 21 19 19.5 17 19.5C15 19.5 13 18 11 18Z" fill="#8C6249"/>
+                            <circle cx="20" cy="11" r="2.5" fill="#E88D9E"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <span class="font-display font-bold text-xl tracking-tight text-pastel-text block leading-none">Puding Modisco</span>
+                        <span class="text-xs text-pastel-muted font-medium">Lembut • Lezat • Bernutrisi</span>
+                    </div>
+                </a>
+
+                <!-- Navigasi Desktop -->
+                <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-pastel-muted">
+                    <a href="#tentang" class="hover:text-pastel-pinkDark transition-colors">Tentang Produk</a>
+                    <a href="#keunggulan" class="hover:text-pastel-pinkDark transition-colors">Keunggulan</a>
+                    <a href="#varian" class="hover:text-pastel-pinkDark transition-colors">Varian & Harga</a>
+                    <a href="#testimoni" class="hover:text-pastel-pinkDark transition-colors">Testimoni</a>
+                    <a href="#pesan" class="hover:text-pastel-pinkDark transition-colors">Form Pesan</a>
+                </nav>
+
+                <!-- Tombol CTA Desktop & Hamburger Mobile -->
+                <div class="flex items-center gap-3">
+                    <a href="#pesan" class="hidden sm:inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-pastel-pinkDark text-white font-semibold text-sm shadow-sm hover:bg-opacity-90 hover:shadow transition-all">
+                        Pesan Sekarang
+                    </a>
+                    
+                    <!-- Tombol Menu Mobile -->
+                    <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="md:hidden p-2.5 rounded-xl bg-pastel-sand text-pastel-text hover:bg-pastel-pink transition-colors">
+                        <svg id="icon-menu-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                        </svg>
+                        <svg id="icon-menu-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Dropdown Menu Mobile -->
+        <div id="mobile-menu" class="hidden md:hidden bg-pastel-cream border-b border-pastel-sand px-4 pt-2 pb-6 space-y-2 shadow-lg">
+            <a href="#tentang" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-pastel-text hover:bg-pastel-pink/50">Tentang Produk</a>
+            <a href="#keunggulan" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-pastel-text hover:bg-pastel-pink/50">3 Keunggulan</a>
+            <a href="#varian" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-pastel-text hover:bg-pastel-pink/50">Varian & Daftar Harga</a>
+            <a href="#testimoni" class="mobile-link block px-4 py-3 rounded-xl text-base font-medium text-pastel-text hover:bg-pastel-pink/50">Testimoni Pelanggan</a>
+            <div class="pt-2">
+                <a href="#pesan" class="mobile-link block w-full text-center px-5 py-3 rounded-full bg-pastel-pinkDark text-white font-semibold shadow-sm">
+                    Pesan Sekarang
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==========================================
+             2. HERO SECTION
+        =========================================== -->
+        <section class="relative overflow-hidden pt-10 pb-16 sm:pt-16 sm:pb-24 bg-gradient-to-b from-pastel-pink/40 via-pastel-cream to-pastel-cream">
+            <!-- Dekorasi Latar Belakang Pastel -->
+            <div class="absolute top-10 left-10 w-64 h-64 bg-pastel-mint/50 rounded-full blur-3xl -z-10"></div>
+            <div class="absolute bottom-10 right-10 w-72 h-72 bg-pastel-vanilla/70 rounded-full blur-3xl -z-10"></div>
+
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-8 items-center">
+                    
+                    <!-- Teks Hero -->
+                    <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pastel-mint text-pastel-mintDark font-semibold text-xs sm:text-sm">
+                            <span>✨ Camilan Sehat & Manis Pilihan Keluarga</span>
+                        </div>
+                        
+                        <h1 class="font-display font-bold text-3xl sm:text-5xl lg:text-[3.25rem] text-pastel-text leading-tight">
+                            Manisnya Bikin Happy, <span class="text-pastel-pinkDark">Nutrisinya Bikin Energi!</span>
+                        </h1>
+                        
+                        <p class="text-base sm:text-lg text-pastel-muted max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                            Nikmati kelembutan <strong>Puding Modisco</strong> — makanan penutup kekinian dengan paduan susu bernutrisi dan rasa favorit yang pas di lidah pelajar hingga masyarakat umum.
+                        </p>
+
+                        <!-- Tombol Aksi Utama -->
+                        <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                            <a href="#pesan" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-pastel-pinkDark text-white font-semibold text-base shadow-md hover:shadow-lg hover:-translate-y-0.5 transition-all text-center">
+                                Pesan Sekarang
+                            </a>
+                            <a href="#tentang" class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-white text-pastel-text border border-pastel-sand font-semibold text-base hover:bg-pastel-sand/50 transition-all text-center">
+                                Lihat Detail Produk
+                            </a>
+                        </div>
+
+                        <!-- Info Singkat Ramah Pembeli -->
+                        <div class="pt-4 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-pastel-muted font-medium">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-pastel-mintDark"></span>
+                                <span>Tekstur Super Lembut</span>
+                            </div>
+                    <!-- Visual Foto Produk Real + Ilustrasi Pastel di Hero -->
+                    <div class="lg:col-span-5 flex justify-center">
+                        <div class="relative w-full max-w-sm sm:max-w-md bg-white/90 backdrop-blur-sm p-5 sm:p-6 rounded-[2.5rem] shadow-xl border border-white animate-float">
+                            <!-- Badge Mengambang -->
+                            <div class="absolute -top-4 -right-3 z-10 bg-pastel-vanilla border border-pastel-vanillaDark/30 px-4 py-2 rounded-2xl shadow-sm text-xs font-bold text-pastel-chocoDark flex items-center gap-1.5">
+                                <!-- Mini Ikon SVG Puding -->
+                                <svg class="w-4 h-4" viewBox="0 0 40 40" fill="none">
+                                    <path d="M9 28C9 21 11 13 20 13C29 13 31 21 31 28H9Z" fill="#FEF8E6"/>
+                                    <path d="M11 18C13 14 16 13 20 13C24 13 27 14 29 18C27 19.5 25 18 23 19.5C21 21 19 19.5 17 19.5C15 19.5 13 18 11 18Z" fill="#8C6249"/>
+                                </svg>
+                                <span>Fresh & Creamy!</span>
+                            </div>
+
+                            <!-- Foto Produk Puding Real -->
+                            <div class="relative rounded-[1.8rem] overflow-hidden aspect-[4/3] bg-pastel-sand">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=900&q=80" 
+                                    alt="Foto Produk Real Puding Modisco Karamel Lembut"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/800x600/FDE8EC/3D3532?text=Foto+Produk+Puding+Modisco';"
+                                    class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                >
+                                <div class="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/45 to-transparent"></div>
+                                <span class="absolute bottom-3 left-4 text-white text-xs font-semibold bg-black/35 backdrop-blur-xs px-3 py-1 rounded-full">
+                                    📸 Foto Produk Puding Modisco
+                                </span>
+                            </div>
+
+                            <!-- Mini Strip Galeri Tambahan & Keterangan -->
+                            <div class="mt-4 flex items-center justify-between gap-3">
+                                <div>
+                                    <p class="font-display font-bold text-pastel-text text-lg leading-tight">Puding Modisco Spesial</p>
+                                    <p class="text-xs text-pastel-muted mt-0.5">Paduan formula susu bergizi & tekstur lumer di mulut</p>
+                                </div>
+                                <div class="flex -space-x-2 shrink-0">
+                                    <img src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=200&q=80" alt="Varian Cokelat" onerror="this.onerror=null;this.src='https://placehold.co/100x100/F3EAE3/8C6249?text=Cokelat';" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-xs">
+                                    <img src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=200&q=80" alt="Varian Stroberi" onerror="this.onerror=null;this.src='https://placehold.co/100x100/FDE8EC/E88D9E?text=Stroberi';" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-xs">
+                                    <img src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=200&q=80" alt="Varian Matcha" onerror="this.onerror=null;this.src='https://placehold.co/100x100/E6F5EE/6DB394?text=Matcha';" class="w-9 h-9 rounded-full object-cover border-2 border-white shadow-xs">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             3. PENGENALAN PRODUK (DENGAN FOTO REAL)
+        =========================================== -->
+        <section id="tentang" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Kolase Foto Produk Real Puding Modisco -->
+                    <div class="lg:col-span-5 order-2 lg:order-1">
+                        <div class="bg-pastel-sand/70 rounded-[2.25rem] p-4 sm:p-5 border border-pastel-sand relative shadow-sm">
+                            <div class="grid grid-cols-2 gap-3">
+                                <!-- Foto Utama Besar -->
+                                <div class="col-span-2 rounded-2xl overflow-hidden aspect-[16/10] bg-white relative">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1624353365286-3f8d62daad51?auto=format&fit=crop&w=900&q=80" 
+                                        alt="Sajian Puding Cokelat Susu Modisco"
+                                        onerror="this.onerror=null;this.src='https://placehold.co/800x500/F3EAE3/8C6249?text=Puding+Modisco+Creamy';"
+                                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                    >
+                                    <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-xs text-pastel-text text-[11px] font-bold px-3 py-1 rounded-full shadow-xs">
+                                        🍮 Lembut & Lumer
+                                    </span>
+                                </div>
+                                <!-- Foto Pendukung Kiri -->
+                                <div class="rounded-2xl overflow-hidden aspect-square bg-white">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=500&q=80" 
+                                        alt="Puding Buah dan Susu"
+                                        onerror="this.onerror=null;this.src='https://placehold.co/400x400/FDE8EC/E88D9E?text=Puding+Susu';"
+                                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                    >
+                                </div>
+                                <!-- Foto Pendukung Kanan -->
+                                <div class="rounded-2xl overflow-hidden aspect-square bg-white relative">
+                                    <img 
+                                        src="https://images.unsplash.com/photo-1587314168485-3236d6710814?auto=format&fit=crop&w=500&q=80" 
+                                        alt="Dessert Puding Cup Siap Santap"
+                                        onerror="this.onerror=null;this.src='https://placehold.co/400x400/FEF8E6/D9A74A?text=Siap+Santap';"
+                                        class="w-full h-full object-cover hover:scale-105 transition-transform duration-500"
+                                    >
+                                    <div class="absolute bottom-2 right-2 bg-pastel-mint/95 text-pastel-mintDark text-[10px] font-bold px-2.5 py-1 rounded-lg">
+                                        100% Higienis
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Penjelasan Produk -->
+                    <div class="lg:col-span-7 order-1 lg:order-2 space-y-5">
+                        <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-pink text-pastel-pinkDark font-semibold text-xs uppercase tracking-wider">
+                            Kenalan Yuk!
+                        </span>
+                        <h2 class="font-display font-bold text-2xl sm:text-4xl text-pastel-text leading-snug">
+                            Apa Itu <span class="text-pastel-chocoDark">Puding Modisco?</span>
+                        </h2>
+                        <p class="text-pastel-muted text-base leading-relaxed">
+                            <strong>Puding Modisco</strong> adalah inovasi makanan penutup (dessert) yang terinspirasi dari formula bergizi tinggi berbahan dasar susu dan bahan pilihan berkualitas. Kami mengolahnya menjadi sajian puding lembut dengan cita rasa modern yang disukai semua usia.
+                        </p>
+                        <p class="text-pastel-muted text-base leading-relaxed">
+                            Cocok banget buat teman nugas para <strong>pelajar & mahasiswa</strong>, bekal sehat anak sekolah, hingga camilan santai bareng keluarga di rumah. Rasanya manis pas, tidak bikin enek, dan mengenyangkan!
+                        </p>
+
+                        <!-- Poin Highlight -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-3">
+                            <div class="p-4 rounded-2xl bg-pastel-cream border border-pastel-sand flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-pastel-mint flex items-center justify-center text-pastel-mintDark shrink-0 font-bold">✓</div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-pastel-text">Praktis & Higienis</h4>
+                                    <p class="text-xs text-pastel-muted mt-0.5">Dikemas rapi dalam cup siap santap kapan saja.</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-pastel-cream border border-pastel-sand flex items-start gap-3">
+                                <div class="w-9 h-9 rounded-xl bg-pastel-vanilla flex items-center justify-center text-pastel-vanillaDark shrink-0 font-bold">✓</div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-pastel-text">Porsi Pas & Mengenyangkan</h4>
+                                    <p class="text-xs text-pastel-muted mt-0.5">Pas untuk penunda lapar di jam istirahat.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             4. TIGA KEUNGGULAN UTAMA
+        =========================================== -->
+        <section id="keunggulan" class="py-16 sm:py-24 bg-pastel-cream">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 sm:mb-16 space-y-3">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-mint text-pastel-mintDark font-semibold text-xs uppercase tracking-wider">
+                        Kenapa Harus Coba?
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-pastel-text">
+                        3 Keunggulan Puding Modisco
+                    </h2>
+                    <p class="text-pastel-muted text-sm sm:text-base">
+                        Kami menjaga kualitas setiap cup agar selalu memberikan pengalaman ngemil terbaik untuk kamu.
+                    </p>
+                </div>
+
+                <!-- Grid 3 Kartu Keunggulan -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8">
+                    
+                    <!-- Keunggulan 1 -->
+                    <div class="bg-white rounded-3xl p-7 sm:p-8 border border-pastel-sand shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-pastel-pink flex items-center justify-center text-pastel-pinkDark mb-6">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-pastel-text mb-3">1. Tekstur Super Lembut & Lezat</h3>
+                        <p class="text-pastel-muted text-sm leading-relaxed">
+                            Diracik dengan takaran yang pas sehingga menghasilkan puding yang lembut, lumer di mulut, dan dipadukan dengan vla susu creamy yang nikmat.
+                        </p>
+                    </div>
+
+                    <!-- Keunggulan 2 -->
+                    <div class="bg-white rounded-3xl p-7 sm:p-8 border border-pastel-sand shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-pastel-mint flex items-center justify-center text-pastel-mintDark mb-6">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-pastel-text mb-3">2. Bernutrisi Tinggi (Formula Modisco)</h3>
+                        <p class="text-pastel-muted text-sm leading-relaxed">
+                            Mengandung kebaikan susu dan sumber energi yang baik untuk menunjang aktivitas harian, belajar di sekolah, maupun bekerja.
+                        </p>
+                    </div>
+
+                    <!-- Keunggulan 3 -->
+                    <div class="bg-white rounded-3xl p-7 sm:p-8 border border-pastel-sand shadow-sm hover:shadow-md hover:-translate-y-1 transition-all">
+                        <div class="w-14 h-14 rounded-2xl bg-pastel-vanilla flex items-center justify-center text-pastel-vanillaDark mb-6">
+                            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-display font-bold text-xl text-pastel-text mb-3">3. Harga Ramah Kantong</h3>
+                        <p class="text-pastel-muted text-sm leading-relaxed">
+                            Didesain khusus sebagai produk UMKM yang terjangkau bagi uang saku pelajar serta ekonomis untuk pesanan acara masyarakat umum.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             5. VARIAN RASA & DAFTAR HARGA (INTERAKTIF)
+        =========================================== -->
+        <section id="varian" class="py-16 sm:py-24 bg-white">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-choco text-pastel-chocoDark font-semibold text-xs uppercase tracking-wider">
+                        Pilihan Favorit
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-pastel-text">
+                        Varian Rasa & Daftar Harga
+                    </h2>
+                    <p class="text-pastel-muted text-sm sm:text-base">
+                        Klik tombol <strong>"Pilih Varian Ini"</strong> pada rasa kesukaanmu untuk langsung menghitung estimasi pesanan di bawah.
+                    </p>
+                </div>
+
+                <!-- Catatan Informasi Placeholder Harga -->
+                <div class="max-w-3xl mx-auto mb-10 p-4 rounded-2xl bg-pastel-vanilla/60 border border-pastel-vanillaDark/30 text-center text-xs sm:text-sm text-pastel-text">
+                    <strong>Info Daftar Harga:</strong> Kolom harga di bawah menggunakan format <em>placeholder</em> <span class="font-mono font-semibold bg-white px-2 py-0.5 rounded border border-pastel-sand">[Rp XX.XXX]</span> sesuai data produk UMKM yang tersedia, disertai simulasi perhitungan otomatis di formulir pemesanan.
+                </div>
+
+                <!-- Grid 4 Kartu Varian -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    
+                    <!-- Varian 1: Cokelat Klasik -->
+                    <div class="variant-card group rounded-3xl bg-pastel-choco/50 border-2 border-transparent hover:border-pastel-chocoDark/40 p-5 sm:p-6 flex flex-col justify-between transition-all" data-variant="Cokelat Klasik">
+                        <div>
+                            <!-- Foto Produk Real Cokelat -->
+                            <div class="w-full h-44 rounded-2xl bg-white overflow-hidden mb-5 shadow-xs relative">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1563805042-7684c019e1cb?auto=format&fit=crop&w=700&q=80" 
+                                    alt="Puding Modisco Varian Cokelat Klasik"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/600x400/F3EAE3/8C6249?text=Puding+Cokelat+Klasik';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <span class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-full bg-pastel-chocoDark text-white shadow-xs">Best Seller</span>
+                            </div>
+                            <div class="mb-2">
+                                <h3 class="font-display font-bold text-lg text-pastel-text">Cokelat Klasik</h3>
+                            </div>
+                            <p class="text-xs text-pastel-muted leading-relaxed mb-4">
+                                Perpaduan cokelat premium yang pekat namun lembut dengan siraman vla susu manis.
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-2 border-t border-pastel-chocoDark/15">
+                            <!-- Kotak Placeholder Harga -->
+                            <div class="placeholder-box px-3 py-2 text-center">
+                                <span class="text-[11px] text-pastel-muted block">Harga Satuan (Cup)</span>
+                                <span class="font-display font-bold text-base text-pastel-chocoDark">[Rp XX.XXX]</span>
+                            </div>
+                            <button type="button" onclick="selectVariantFromCard('cokelat')" class="w-full py-2.5 px-4 rounded-xl bg-pastel-chocoDark text-white font-semibold text-sm hover:opacity-90 transition-opacity cursor-pointer">
+                                Pilih Varian Ini
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Varian 2: Stroberi Susu -->
+                    <div class="variant-card group rounded-3xl bg-pastel-pink/50 border-2 border-transparent hover:border-pastel-pinkDark/50 p-5 sm:p-6 flex flex-col justify-between transition-all" data-variant="Stroberi Susu">
+                        <div>
+                            <!-- Foto Produk Real Stroberi -->
+                            <div class="w-full h-44 rounded-2xl bg-white overflow-hidden mb-5 shadow-xs relative">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&w=700&q=80" 
+                                    alt="Puding Modisco Varian Stroberi Susu"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/600x400/FDE8EC/E88D9E?text=Puding+Stroberi+Susu';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <span class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-full bg-pastel-pinkDark text-white shadow-xs">Favorit Pelajar</span>
+                            </div>
+                            <div class="mb-2">
+                                <h3 class="font-display font-bold text-lg text-pastel-text">Stroberi Susu</h3>
+                            </div>
+                            <p class="text-xs text-pastel-muted leading-relaxed mb-4">
+                                Rasa stroberi susu yang segar, manis asam seimbang, dan warna pink cantik yang menggugah selera.
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-2 border-t border-pastel-pinkDark/15">
+                            <!-- Kotak Placeholder Harga -->
+                            <div class="placeholder-box px-3 py-2 text-center">
+                                <span class="text-[11px] text-pastel-muted block">Harga Satuan (Cup)</span>
+                                <span class="font-display font-bold text-base text-pastel-pinkDark">[Rp XX.XXX]</span>
+                            </div>
+                            <button type="button" onclick="selectVariantFromCard('stroberi')" class="w-full py-2.5 px-4 rounded-xl bg-pastel-pinkDark text-white font-semibold text-sm hover:opacity-90 transition-opacity cursor-pointer">
+                                Pilih Varian Ini
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Varian 3: Matcha Latte -->
+                    <div class="variant-card group rounded-3xl bg-pastel-mint/50 border-2 border-transparent hover:border-pastel-mintDark/50 p-5 sm:p-6 flex flex-col justify-between transition-all" data-variant="Matcha Latte">
+                        <div>
+                            <!-- Foto Produk Real Matcha -->
+                            <div class="w-full h-44 rounded-2xl bg-white overflow-hidden mb-5 shadow-xs relative">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=700&q=80" 
+                                    alt="Puding Modisco Varian Matcha Latte"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/600x400/E6F5EE/6DB394?text=Puding+Matcha+Latte';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <span class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-full bg-pastel-mintDark text-white shadow-xs">Harum & Lembut</span>
+                            </div>
+                            <div class="mb-2">
+                                <h3 class="font-display font-bold text-lg text-pastel-text">Matcha Latte</h3>
+                            </div>
+                            <p class="text-xs text-pastel-muted leading-relaxed mb-4">
+                                Aroma teh hijau matcha lembut berpadu dengan susu Modisco creamy yang menenangkan.
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-2 border-t border-pastel-mintDark/15">
+                            <!-- Kotak Placeholder Harga -->
+                            <div class="placeholder-box px-3 py-2 text-center">
+                                <span class="text-[11px] text-pastel-muted block">Harga Satuan (Cup)</span>
+                                <span class="font-display font-bold text-base text-pastel-mintDark">[Rp XX.XXX]</span>
+                            </div>
+                            <button type="button" onclick="selectVariantFromCard('matcha')" class="w-full py-2.5 px-4 rounded-xl bg-pastel-mintDark text-white font-semibold text-sm hover:opacity-90 transition-opacity cursor-pointer">
+                                Pilih Varian Ini
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Varian 4: Vanila Karamel -->
+                    <div class="variant-card group rounded-3xl bg-pastel-vanilla/60 border-2 border-transparent hover:border-pastel-vanillaDark/50 p-5 sm:p-6 flex flex-col justify-between transition-all" data-variant="Vanila Karamel">
+                        <div>
+                            <!-- Foto Produk Real Vanila Karamel -->
+                            <div class="w-full h-44 rounded-2xl bg-white overflow-hidden mb-5 shadow-xs relative">
+                                <img 
+                                    src="https://images.unsplash.com/photo-1551024506-0bccd828d307?auto=format&fit=crop&w=700&q=80" 
+                                    alt="Puding Modisco Varian Vanila Karamel"
+                                    onerror="this.onerror=null;this.src='https://placehold.co/600x400/FEF8E6/D9A74A?text=Puding+Vanila+Karamel';"
+                                    class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                >
+                                <span class="absolute top-3 right-3 text-[11px] font-bold px-2.5 py-1 rounded-full bg-pastel-vanillaDark text-white shadow-xs">Original</span>
+                            </div>
+                            <div class="mb-2">
+                                <h3 class="font-display font-bold text-lg text-pastel-text">Vanila Karamel</h3>
+                            </div>
+                            <p class="text-xs text-pastel-muted leading-relaxed mb-4">
+                                Rasa asli susu Modisco dengan aroma vanila dan lapisan karamel lembut yang cocok untuk semua usia.
+                            </p>
+                        </div>
+                        <div class="space-y-3 pt-2 border-t border-pastel-vanillaDark/15">
+                            <!-- Kotak Placeholder Harga -->
+                            <div class="placeholder-box px-3 py-2 text-center">
+                                <span class="text-[11px] text-pastel-muted block">Harga Satuan (Cup)</span>
+                                <span class="font-display font-bold text-base text-pastel-vanillaDark">[Rp XX.XXX]</span>
+                            </div>
+                            <button type="button" onclick="selectVariantFromCard('vanila')" class="w-full py-2.5 px-4 rounded-xl bg-pastel-vanillaDark text-white font-semibold text-sm hover:opacity-90 transition-opacity cursor-pointer">
+                                Pilih Varian Ini
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Ringkasan Daftar Harga Paket & Satuan (Placeholder Terstruktur) -->
+                <div class="mt-12 bg-pastel-cream rounded-3xl p-6 sm:p-8 border border-pastel-sand">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6">
+                        <div>
+                            <h3 class="font-display font-bold text-xl text-pastel-text">Daftar Harga Satuan & Paket Hemat</h3>
+                            <p class="text-xs text-pastel-muted">Kolom harga menggunakan kotak placeholder sesuai ketentuan hingga harga resmi ditetapkan.</p>
+                        </div>
+                        <span class="inline-block text-xs font-semibold px-3 py-1.5 rounded-full bg-white border border-pastel-sand text-pastel-muted self-start sm:self-auto">
+                            Update: [Tanggal / Periode]
+                        </span>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                        <div class="placeholder-box p-4 flex items-center justify-between">
+                            <div>
+                                <p class="font-bold text-sm text-pastel-text">Satuan Reguler (1 Cup)</p>
+                                <p class="text-xs text-pastel-muted">Semua varian rasa</p>
+                            </div>
+                            <span class="font-display font-bold text-base text-pastel-pinkDark">[Rp XX.XXX]</span>
+                        </div>
+                        <div class="placeholder-box p-4 flex items-center justify-between">
+                            <div>
+                                <p class="font-bold text-sm text-pastel-text">Paket Pelajar (Isi 3 Cup)</p>
+                                <p class="text-xs text-pastel-muted">Bebas pilih campur rasa</p>
+                            </div>
+                            <span class="font-display font-bold text-base text-pastel-mintDark">[Rp XX.XXX]</span>
+                        </div>
+                        <div class="placeholder-box p-4 flex items-center justify-between">
+                            <div>
+                                <p class="font-bold text-sm text-pastel-text">Paket Acara / Box (Isi 10 Cup)</p>
+                                <p class="text-xs text-pastel-muted">Cocok untuk rapat & keluarga</p>
+                            </div>
+                            <span class="font-display font-bold text-base text-pastel-chocoDark">[Rp XX.XXX]</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             6. TESTIMONI (PLACEHOLDER MURNI)
+        =========================================== -->
+        <section id="testimoni" class="py-16 sm:py-24 bg-pastel-sand/50">
+            <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-white text-pastel-text font-semibold text-xs uppercase tracking-wider border border-pastel-sand">
+                        Kata Mereka
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-pastel-text">
+                        Testimoni Pelanggan
+                    </h2>
+                    <p class="text-pastel-muted text-sm sm:text-base">
+                        Slot kotak di bawah disiapkan khusus untuk menampilkan ulasan asli dari pembeli Puding Modisco.
+                    </p>
+                </div>
+
+                <!-- Grid 3 Kotak Placeholder Testimoni -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    
+                    <!-- Placeholder Testimoni 1 -->
+                    <div class="placeholder-box p-6 sm:p-7 flex flex-col justify-between min-h-[210px]">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-pastel-pinkDark bg-pastel-pink px-2.5 py-1 rounded-md">
+                                    Slot Testimoni #1
+                                </span>
+                                <span class="text-xs text-pastel-muted font-mono">[Rating ★]</span>
+                            </div>
+                            <p class="text-sm text-pastel-muted italic leading-relaxed">
+                                "[Placeholder Teks Ulasan Pelanggan 1 — Contoh: Ulasan dari kalangan pelajar mengenai rasa, kelembutan puding, dan harga yang pas di kantong.]"
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-dashed border-pastel-muted/30 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-pastel-pink/60 flex items-center justify-center text-xs font-bold text-pastel-text">
+                                P1
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm text-pastel-text">[Nama Pelajar / Pembeli 1]</p>
+                                <p class="text-xs text-pastel-muted">[Keterangan: Pelajar / Sekolah]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder Testimoni 2 -->
+                    <div class="placeholder-box p-6 sm:p-7 flex flex-col justify-between min-h-[210px]">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-pastel-mintDark bg-pastel-mint px-2.5 py-1 rounded-md">
+                                    Slot Testimoni #2
+                                </span>
+                                <span class="text-xs text-pastel-muted font-mono">[Rating ★]</span>
+                            </div>
+                            <p class="text-sm text-pastel-muted italic leading-relaxed">
+                                "[Placeholder Teks Ulasan Pelanggan 2 — Contoh: Ulasan dari masyarakat umum atau orang tua mengenai kandungan nutrisi susu Modisco.]"
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-dashed border-pastel-muted/30 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-pastel-mint/70 flex items-center justify-center text-xs font-bold text-pastel-text">
+                                P2
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm text-pastel-text">[Nama Pelanggan Umum 2]</p>
+                                <p class="text-xs text-pastel-muted">[Keterangan: Masyarakat Umum]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Placeholder Testimoni 3 -->
+                    <div class="placeholder-box p-6 sm:p-7 flex flex-col justify-between min-h-[210px]">
+                        <div class="space-y-3">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-bold uppercase tracking-wider text-pastel-chocoDark bg-pastel-choco px-2.5 py-1 rounded-md">
+                                    Slot Testimoni #3
+                                </span>
+                                <span class="text-xs text-pastel-muted font-mono">[Rating ★]</span>
+                            </div>
+                            <p class="text-sm text-pastel-muted italic leading-relaxed">
+                                "[Placeholder Teks Ulasan Pelanggan 3 — Contoh: Ulasan mengenai pemesanan dalam jumlah banyak untuk acara keluarga atau kegiatan kampus.]"
+                            </p>
+                        </div>
+                        <div class="pt-4 mt-4 border-t border-dashed border-pastel-muted/30 flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-full bg-pastel-choco flex items-center justify-center text-xs font-bold text-pastel-text">
+                                P3
+                            </div>
+                            <div>
+                                <p class="font-bold text-sm text-pastel-text">[Nama Pemesan Acara 3]</p>
+                                <p class="text-xs text-pastel-muted">[Keterangan: Mahasiswa / Umum]</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================
+             7. INTERAKTIF & FORMULIR PEMESANAN
+        =========================================== -->
+        <section id="pesan" class="py-16 sm:py-24 bg-pastel-cream">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                    <span class="inline-block px-3.5 py-1 rounded-full bg-pastel-pink text-pastel-pinkDark font-semibold text-xs uppercase tracking-wider">
+                        Order Mudah & Cepat
+                    </span>
+                    <h2 class="font-display font-bold text-2xl sm:text-4xl text-pastel-text">
+                        Formulir Pemesanan Puding Modisco
+                    </h2>
+                    <p class="text-pastel-muted text-sm sm:text-base">
+                        Pilih varian rasa dan tentukan jumlah pesananmu. Total estimasi biaya akan terhitung secara otomatis!
+                    </p>
+                </div>
+
+                <div class="bg-white rounded-[2rem] shadow-xl border border-pastel-sand overflow-hidden">
+                    <div class="grid grid-cols-1 lg:grid-cols-12">
+                        
+                        <!-- Kolom Kiri: Form Pemesanan -->
+                        <form id="order-form" class="lg:col-span-7 p-6 sm:p-10 space-y-6">
+                            
+                            <!-- Pilihan Varian Rasa -->
+                            <div>
+                                <label for="variant-select" class="block font-bold text-sm text-pastel-text mb-2">
+                                    1. Pilih Varian Rasa Puding <span class="text-pastel-pinkDark">*</span>
+                                </label>
+                                <select id="variant-select" name="variant" class="w-full px-4 py-3.5 rounded-2xl bg-pastel-cream border border-pastel-sand text-pastel-text font-medium focus:outline-none focus:ring-2 focus:ring-pastel-pinkDark transition-all">
+                                    <option value="cokelat" data-name="Cokelat Klasik" data-price="5000">Cokelat Klasik — [Placeholder Harga: Rp 5.000/cup]</option>
+                                    <option value="stroberi" data-name="Stroberi Susu" data-price="5000">Stroberi Susu — [Placeholder Harga: Rp 5.000/cup]</option>
+                                    <option value="matcha" data-name="Matcha Latte" data-price="6000">Matcha Latte — [Placeholder Harga: Rp 6.000/cup]</option>
+                                    <option value="vanila" data-name="Vanila Karamel" data-price="5000">Vanila Karamel — [Placeholder Harga: Rp 5.000/cup]</option>
+                                </select>
+                            </div>
+
+                            <!-- Kolom Jumlah Pesanan -->
+                            <!-- Nama Pemesan & Kontak Placeholder (Tanpa Data Sensitif) -->
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="customer-name" class="block font-bold text-sm text-pastel-text mb-2">
+                                        3. Nama Pemesan <span class="text-pastel-pinkDark">*</span>
+                                    </label>
+                                    <input type="text" id="customer-name" name="customerName" placeholder="[Masukkan Nama Pemesan]" required class="w-full px-4 py-3 rounded-2xl bg-pastel-cream border border-pastel-sand text-sm text-pastel-text focus:outline-none focus:ring-2 focus:ring-pastel-pinkDark">
+                                </div>
+
+                                <div>
+                                    <label for="customer-contact" class="block font-bold text-sm text-pastel-text mb-2">
+                                        4. Nomor WhatsApp / Kontak <span class="text-pastel-pinkDark">*</span>
+                                    </label>
+                                    <input type="text" id="customer-contact" name="customerContact" placeholder="[08XX-XXXX-XXXX]" required class="w-full px-4 py-3 rounded-2xl bg-pastel-cream border border-pastel-sand text-sm text-pastel-text focus:outline-none focus:ring-2 focus:ring-pastel-pinkDark">
+                                </div>
+                            </div>
+
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                <div>
+                                    <label for="customer-category" class="block font-bold text-sm text-pastel-text mb-2">
+                                        5. Kategori Pembeli
+                                    </label>
+                                    <select id="customer-category" name="category" class="w-full px-4 py-3 rounded-2xl bg-pastel-cream border border-pastel-sand text-sm text-pastel-text focus:outline-none focus:ring-2 focus:ring-pastel-pinkDark">
+                                        <option value="Pelajar / Mahasiswa">Pelajar / Mahasiswa</option>
+                                        <option value="Masyarakat Umum">Masyarakat Umum</option>
+                                        <option value="Pesanan Acara / Komunitas">Pesanan Acara / Komunitas</option>
+                                    </select>
+                                </div>
+
+                                <div>
+                                    <label for="delivery-method" class="block font-bold text-sm text-pastel-text mb-2">
+                                        6. Alamat / Pengambilan
+                                    </label>
+                                    <input type="text" id="delivery-method" name="deliveryMethod" placeholder="[Ambil di Stand / Alamat Tujuan]" class="w-full px-4 py-3 rounded-2xl bg-pastel-cream border border-pastel-sand text-sm text-pastel-text focus:outline-none focus:ring-2 focus:ring-pastel-pinkDark">
+                                </div>
+                            </div>
+
+                            <!-- Catatan Tambahan -->
+                            <div>
+                                <label for="order-notes" class="block font-bold text-sm text-pastel-text mb-2">
+                                    7. Catatan Pesanan (Opsional)
+                                </label>
+                                <textarea id="order-notes" name="notes" rows="2" placeholder="Contoh: Tambah sendok plastik / pesanan untuk jam istirahat..." class="w-full px-4 py-3 rounded-2xl bg-pastel-cream border border-pastel-sand text-sm text-pastel-text focus:outline-none focus:ring-2 focus:ring-pastel-pinkDark"></textarea>
+                            </div>
+
+                            <!-- Tombol Kirim Pemesanan -->
+                            <div class="pt-2">
+                                <button type="submit" class="w-full py-4 px-6 rounded-2xl bg-pastel-pinkDark text-white font-display font-bold text-base sm:text-lg shadow-md hover:shadow-lg hover:bg-opacity-95 transition-all cursor-pointer flex items-center justify-center gap-2">
+                                    <span>Kirim Pemesanan</span>
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/>
+                                    </svg>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Kolom Kanan: Ringkasan & Kalkulator Otomatis -->
+                        <div class="lg:col-span-5 bg-gradient-to-br from-pastel-pink/40 via-pastel-sand/50 to-pastel-mint/40 p-6 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-pastel-sand">
+                            <div class="space-y-6">
+                                <div>
+                                    <span class="text-xs font-bold uppercase tracking-wider text-pastel-pinkDark">Ringkasan Otomatis</span>
+                                    <h3 class="font-display font-bold text-2xl text-pastel-text mt-1">Estimasi Total Harga</h3>
+                                </div>
+
+                                <!-- Detail Kalkulasi -->
+                                <div class="bg-white/90 backdrop-blur-xs rounded-2xl p-5 space-y-3 border border-white shadow-xs">
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-pastel-muted">Varian Dipilih:</span>
+                                        <span id="summary-variant" class="font-bold text-pastel-text">Cokelat Klasik</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-pastel-muted">Harga Satuan (Simulasi):</span>
+                                        <span id="summary-unit-price" class="font-semibold text-pastel-text">Rp 5.000</span>
+                                    </div>
+                                    <div class="flex justify-between text-sm">
+                                        <span class="text-pastel-muted">Jumlah Pesanan:</span>
+                                        <span id="summary-qty" class="font-bold text-pastel-text">1 Cup</span>
+                                    </div>
+                                    <div class="pt-3 border-t border-pastel-sand flex justify-between items-baseline">
+                                        <span class="font-bold text-sm text-pastel-text">Total Estimasi:</span>
+                                        <span id="summary-total" class="font-display font-bold text-2xl text-pastel-pinkDark">Rp 5.000</span>
+                                    </div>
+                                </div>
+
+                                <!-- Kotak Placeholder Informasi Harga Resmi UMKM -->
+                                <div class="placeholder-box p-4 text-xs text-pastel-muted space-y-1.5">
+                                    <p class="font-bold text-pastel-text">📌 Catatan Placeholder Harga & Kontak:</p>
+                                    <p>• Harga di atas menggunakan angka simulasi dasar. Harga resmi mengikuti ketetapan UMKM: <span class="font-mono font-semibold text-pastel-text">[Rp XX.XXX / Cup]</span>.</p>
+                                    <p>• Konfirmasi pembayaran & pengantaran melalui kotak kontak UMKM: <span class="font-mono font-semibold text-pastel-text">[No. WA: 08XX-XXXX-XXXX]</span>.</p>
+                                </div>
+                            </div>
+
+                            <div class="pt-6 mt-6 border-t border-pastel-text/10 text-xs text-pastel-muted">
+                                💡 <em>Tips: Ubah pilihan varian atau klik tombol + / − untuk melihat perubahan total harga secara langsung.</em>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==========================================
+         8. FOOTER (DENGAN KOTAK PLACEHOLDER)
+    =========================================== -->
+    <footer class="bg-pastel-text text-pastel-cream pt-14 pb-10">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-10 border-b border-white/10">
+                
+                <!-- Kolom 1: Brand -->
+                <div class="space-y-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-pastel-pink flex items-center justify-center text-pastel-text font-display font-bold">
+                            PM
+                        </div>
+                        <span class="font-display font-bold text-xl text-white">Puding Modisco</span>
+                    </div>
+                    <p class="text-sm text-pastel-cream/75 leading-relaxed">
+                        Produk makanan penutup UMKM berbahan dasar susu bergizi dengan cita rasa lembut, manis pas, dan ramah untuk pelajar maupun masyarakat umum.
+                    </p>
+                </div>
+
+                <!-- Kolom 2: Placeholder Alamat & Jam Operasional -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-base text-white">Lokasi & Jam Layanan</h4>
+                    <div class="p-3.5 rounded-xl border border-dashed border-white/30 bg-white/5 text-xs text-pastel-cream/85 space-y-1.5">
+                        <p><strong>Alamat UMKM:</strong> [Placeholder Alamat Lengkap Produksi / Stand Puding Modisco]</p>
+                        <p><strong>Jam Buka:</strong> [Placeholder Hari & Jam Operasional]</p>
+                    </div>
+                </div>
+
+                <!-- Kolom 3: Placeholder Kontak & Media Sosial -->
+                <div class="space-y-3">
+                    <h4 class="font-display font-bold text-base text-white">Kontak Pemesanan UMKM</h4>
+                    <div class="p-3.5 rounded-xl border border-dashed border-white/30 bg-white/5 text-xs text-pastel-cream/85 space-y-1.5">
+                        <p><strong>WhatsApp / Telp:</strong> [08XX-XXXX-XXXX]</p>
+                        <p><strong>Instagram / TikTok:</strong> [@placeholder_pudingmodisco]</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-pastel-cream/60">
+                <p>&copy; <span id="current-year"></span> UMKM Puding Modisco. Hak Cipta Dilindungi.</p>
+                <p>Dibuat dengan penuh kehangatan untuk pecinta dessert lembut.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         MODAL KONFIRMASI PEMESANAN (PENGGANTI ALERT)
+    =========================================== -->
+    <div id="confirmation-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/50 backdrop-blur-xs">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 sm:p-8 shadow-2xl border border-pastel-sand transform transition-all space-y-5">
+            <div class="w-14 h-14 rounded-2xl bg-pastel-mint text-pastel-mintDark flex items-center justify-center mx-auto">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/>
+                </svg>
+            </div>
+            
+            <div class="text-center space-y-1.5">
+                <h3 class="font-display font-bold text-2xl text-pastel-text">Pesanan Siap Diproses!</h3>
+                <p class="text-xs sm:text-sm text-pastel-muted">
+                    Terima kasih, <strong id="modal-customer-name" class="text-pastel-text">Pelanggan</strong>! Berikut rincian pesanan Puding Modisco kamu:
+                </p>
+            </div>
+
+            <!-- Rincian di Dalam Modal -->
+            <div class="bg-pastel-cream rounded-2xl p-4 border border-pastel-sand text-sm space-y-2">
+                <div class="flex justify-between">
+                    <span class="text-pastel-muted">Kontak Pemesan:</span>
+                    <span id="modal-contact" class="font-semibold text-pastel-text">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-pastel-muted">Kategori:</span>
+                    <span id="modal-category" class="font-semibold text-pastel-text">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-pastel-muted">Varian Rasa:</span>
+                    <span id="modal-variant" class="font-semibold text-pastel-text">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-pastel-muted">Jumlah:</span>
+                    <span id="modal-qty" class="font-semibold text-pastel-text">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-pastel-muted">Pengambilan/Alamat:</span>
+                    <span id="modal-delivery" class="font-medium text-pastel-text text-right max-w-[180px] truncate">-</span>
+                </div>
+                <div class="flex justify-between">
+                    <span class="text-pastel-muted">Catatan:</span>
+                    <span id="modal-notes" class="font-medium text-pastel-text text-right max-w-[180px] truncate">-</span>
+                </div>
+                <div class="pt-2 border-t border-pastel-sand flex justify-between items-center">
+                    <span class="font-bold text-pastel-text">Total Estimasi:</span>
+                    <span id="modal-total" class="font-display font-bold text-lg text-pastel-pinkDark">-</span>
+                </div>
+            </div>
+
+            <!-- Kotak Placeholder Kontak Konfirmasi -->
+            <div class="placeholder-box p-3.5 text-center text-xs text-pastel-muted space-y-1">
+                <p class="font-bold text-pastel-text">Langkah Selanjutnya:</p>
+                <p>Salin rincian pesanan ini dan kirim ke kontak resmi UMKM:</p>
+                <p class="font-mono font-bold text-pastel-pinkDark">[Placeholder Kontak UMKM: 08XX-XXXX-XXXX]</p>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-3 pt-1">
+                <button type="button" id="btn-copy-order" class="flex-1 py-3 px-4 rounded-xl bg-pastel-mintDark text-white font-semibold text-sm hover:opacity-90 transition-opacity cursor-pointer">
+                    Salin Rincian Pesanan
+                </button>
+                <button type="button" id="btn-close-modal" class="py-3 px-5 rounded-xl bg-pastel-sand text-pastel-text font-semibold text-sm hover:bg-pastel-pink/50 transition-colors cursor-pointer">
+                    Tutup
+                </button>
+            </div>
+            <p id="copy-feedback" class="text-center text-xs font-semibold text-pastel-mintDark hidden">
+                ✓ Rincian pesanan berhasil disalin ke clipboard!
+            </p>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         JAVASCRIPT INTERAKTIF
+    =========================================== -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Set tahun otomatis di footer
+            document.getElementById('current-year').textContent = new Date().getFullYear();
+
+            // 1. Navigasi Menu Mobile
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const iconOpen = document.getElementById('icon-menu-open');
+            const iconClose = document.getElementById('icon-menu-close');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMobileMenu() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    iconOpen.classList.add('hidden');
+                    iconClose.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    iconOpen.classList.remove('hidden');
+                    iconClose.classList.add('hidden');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (!mobileMenu.classList.contains('hidden')) {
+                        toggleMobileMenu();
+                    }
+                });
+            });
+
+            // 2. Logika Kalkulator Harga Otomatis
+            const variantSelect = document.getElementById('variant-select');
+            const quantityInput = document.getElementById('quantity-input');
+            const btnMinus = document.getElementById('btn-minus');
+            const btnPlus = document.getElementById('btn-plus');
+
+            const summaryVariant = document.getElementById('summary-variant');
+            const summaryUnitPrice = document.getElementById('summary-unit-price');
+            const summaryQty = document.getElementById('summary-qty');
+            const summaryTotal = document.getElementById('summary-total');
+
+            // Format angka ke Rupiah Indonesia
+            function formatRupiah(angka) {
+                return 'Rp ' + angka.toLocaleString('id-ID');
+            }
+
+            // Fungsi hitung ulang total harga
+            function updatePriceCalculation() {
+                const selectedOption = variantSelect.options[variantSelect.selectedIndex];
+                const variantName = selectedOption.getAttribute('data-name');
+                const unitPrice = parseInt(selectedOption.getAttribute('data-price'), 10) || 0;
+                
+                let qty = parseInt(quantityInput.value, 10);
+                if (isNaN(qty) || qty < 1) {
+                    qty = 1;
+                } else if (qty > 500) {
+                    qty = 500;
+                    quantityInput.value = 500;
+                }
+
+                const totalPrice = unitPrice * qty;
+
+                // Perbarui UI Ringkasan
+                summaryVariant.textContent = variantName;
+                summaryUnitPrice.textContent = formatRupiah(unitPrice);
+                summaryQty.textContent = qty + ' Cup';
+                summaryTotal.textContent = formatRupiah(totalPrice);
+            }
+
+            // Event Listener Perubahan Varian & Jumlah
+            variantSelect.addEventListener('change', updatePriceCalculation);
+            quantityInput.addEventListener('input', updatePriceCalculation);
+            quantityInput.addEventListener('blur', () => {
+                if (!quantityInput.value || parseInt(quantityInput.value, 10) < 1) {
+                    quantityInput.value = 1;
+                    updatePriceCalculation();
+                }
+            });
+
+            btnMinus.addEventListener('click', () => {
+                let currentVal = parseInt(quantityInput.value, 10) || 1;
+                if (currentVal > 1) {
+                    quantityInput.value = currentVal - 1;
+                    updatePriceCalculation();
+                }
+            });
+
+            btnPlus.addEventListener('click', () => {
+                let currentVal = parseInt(quantityInput.value, 10) || 1;
+                if (currentVal < 500) {
+                    quantityInput.value = currentVal + 1;
+                    updatePriceCalculation();
+                }
+            });
+
+            // Jalankan kalkulasi awal saat halaman dimuat
+            updatePriceCalculation();
+
+            // 3. Fungsi Global untuk Memilih Varian dari Kartu Produk
+            window.selectVariantFromCard = function(variantKey) {
+                variantSelect.value = variantKey;
+                updatePriceCalculation();
+                
+                // Scroll halus ke formulir pemesanan
+                const pesanSection = document.getElementById('pesan');
+                pesanSection.scrollIntoView({ behavior: 'smooth' });
+                
+                // Beri fokus singkat pada kolom jumlah
+                setTimeout(() => {
+                    quantityInput.focus();
+                }, 600);
+            };
+
+            // 4. Penanganan Submit Form & Modal Konfirmasi
+            const orderForm = document.getElementById('order-form');
+            const modal = document.getElementById('confirmation-modal');
+            const btnCloseModal = document.getElementById('btn-close-modal');
+            const btnCopyOrder = document.getElementById('btn-copy-order');
+            const copyFeedback = document.getElementById('copy-feedback');
+
+            let latestOrderSummaryText = '';
+
+            orderForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+
+                const customerName = document.getElementById('customer-name').value.trim() || '[Nama Pemesan]';
+                const customerContact = document.getElementById('customer-contact').value.trim() || '[08XX-XXXX-XXXX]';
+                const category = document.getElementById('customer-category').value;
+                const deliveryMethod = document.getElementById('delivery-method').value.trim() || 'Ambil di Stand UMKM';
+                const selectedOption = variantSelect.options[variantSelect.selectedIndex];
+                const variantName = selectedOption.getAttribute('data-name');
+                const unitPrice = parseInt(selectedOption.getAttribute('data-price'), 10) || 0;
+                const qty = parseInt(quantityInput.value, 10) || 1;
+                const notes = document.getElementById('order-notes').value.trim() || 'Tidak ada catatan';
+                const totalFormatted = formatRupiah(unitPrice * qty);
+
+                // Isi data ke modal
+                document.getElementById('modal-customer-name').textContent = customerName;
+                document.getElementById('modal-contact').textContent = customerContact;
+                document.getElementById('modal-category').textContent = category;
+                document.getElementById('modal-variant').textContent = variantName;
+                document.getElementById('modal-qty').textContent = qty + ' Cup';
+                document.getElementById('modal-delivery').textContent = deliveryMethod;
+                document.getElementById('modal-notes').textContent = notes;
+                document.getElementById('modal-total').textContent = totalFormatted;
+
+                // Siapkan teks untuk disalin
+                latestOrderSummaryText = 
+                    `Halo Puding Modisco! Saya ingin memesan:\n` +
+                    `- Nama Pemesan: ${customerName}\n` +
+                    `- Kontak: ${customerContact}\n` +
+                    `- Kategori: ${category}\n` +
+                    `- Varian Rasa: ${variantName}\n` +
+                    `- Jumlah: ${qty} Cup\n` +
+                    `- Alamat / Pengambilan: ${deliveryMethod}\n` +
+                    `- Estimasi Total: ${totalFormatted} (Sesuai harga UMKM)\n` +
+                    `- Catatan: ${notes}`;
+
+                // Tampilkan modal
+                copyFeedback.classList.add('hidden');
+                modal.classList.remove('hidden');
+                modal.classList.add('flex');
+            });
+
+            // Tutup Modal
+            btnCloseModal.addEventListener('click', () => {
+                modal.classList.add('hidden');
+                modal.classList.remove('flex');
+            });
+
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                }
+            });
+
+            // Salin Teks Pesanan ke Clipboard (Menggunakan execCommand agar kompatibel di iframe)
+            btnCopyOrder.addEventListener('click', () => {
+                const tempTextarea = document.createElement('textarea');
+                tempTextarea.value = latestOrderSummaryText;
+                document.body.appendChild(tempTextarea);
+                tempTextarea.select();
+                try {
+                    document.execCommand('copy');
+                    copyFeedback.classList.remove('hidden');
+                } catch (err) {
+                    console.error('Gagal menyalin teks:', err);
+                }
+                document.body.removeChild(tempTextarea);
+            });
+        });
+    </script>
+</body>
+</html>
